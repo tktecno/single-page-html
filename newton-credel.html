@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton Cradle</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        html{
+            font-size: 62.5%;
+        }
+        body{
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            background-color: aqua;
+        }
+        .cradle{
+            width: 50rem;
+            height: 50rem;
+            background-color: transparent;
+            border-top: 2rem solid red;
+            border-radius: 0.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 4.5rem;
+        }
+        div {
+            width: 0.5rem;
+            height: 20rem ;
+            background-color: yellow;
+
+            position: relative;
+        }
+        .cradle div::before{
+            content: "1 kg";
+            position: absolute;
+            left: -2.25rem;
+            top: 90%;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 5rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: black;
+        }
+        .cradle div:first-child{
+            animation: left-swing 2s linear infinite;
+            transform-origin: top left;
+        }
+        
+        .cradle div:last-child{
+            animation: right-swing 2s linear infinite;
+            transform-origin: top right;
+        }
+        @keyframes left-swing {
+            0%{
+                rotate: 0deg;
+
+            }
+            25%{
+                rotate: 25deg;
+            }
+            50%{
+                rotate: 0deg;
+            }
+            100%{
+                rotate: 0deg;
+            }
+        }
+        @keyframes right-swing {
+            0%{
+                rotate: 0deg;
+
+            }
+            25%{
+                rotate: 0deg;
+            }
+            50%{
+                rotate: 0deg;
+            }
+            70%{
+                rotate: -25deg;
+            }
+            100%{
+                rotate: 0deg;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+    <div class="cradle">
+        <div class="weight"></div>
+        <div class="weight"></div>
+        <div class="weight"></div>
+        <div class="weight"></div>
+        <div class="weight"></div>
+    </div>
+    
+</body>
+</html>

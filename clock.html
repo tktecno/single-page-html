@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Watch</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 62.4%;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            background-color: black;
+        }
+
+        .clockHolder {
+            color: aqua;
+            display: grid;
+            grid-template-columns: 1fr 5fr;
+            gap: 2rem;
+            border: 5px solid aquamarine;
+            width: 40rem;
+            height: auto;
+            padding: 2.2rem;
+            background-color: rgba(0, 255, 255, 0.13);
+        }
+
+        .timeOptions {
+            display: flex;
+            flex-direction: column;
+
+            & i {
+                margin: .5rem 0 .5rem 0;
+                font-size: 1.2rem;
+            }
+        }
+
+        .mainDiv {
+            display: flex;
+            align-items: center;
+            font-size: 5rem;
+            text-transform: uppercase;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="clockHolder">
+            <div class="timeOptions">
+                <i class="fas fa-clock" data-title="Time"></i>
+                <i class="fas fa-stopwatch" data-title="StopWatch"></i>
+                <i class="fas fa-clock" data-title="CountDown"></i>
+            </div>
+            <div class="mainDiv">
+                <p id="clock">kdaf</p>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+
+        const maindiv = document.querySelector(".mainDiv");
+
+        
+        let x = () => {
+            const data = new Date();
+            
+            n = data.toLocaleString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+            maindiv.innerText = n;
+            console.log(n);
+        }
+
+        const set = setInterval(x, 100);
+
+
+    </script>
+
+</body>
+
+</html>

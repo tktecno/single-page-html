@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Float Text</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            background-color: black;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+        h1{
+            color: white;
+            font-size: 48px;
+            position: absolute;
+            text-transform: uppercase;
+            text-shadow: 0 0 1rem rgba(255, 255, 255, 0.4) ;
+            text-align: center;
+            animation: tapsh 3s linear infinite;
+        }
+        @keyframes tapsh{
+            0%{
+                rotate: 0;
+            }
+            25%{
+                rotate: 20deg;
+            }
+            50%{
+                rotate: 0;
+            }
+            75%{
+                rotate: -20deg;
+            }
+            100%{
+                rotate: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Tapash <br> Roy </h1>
+</body>
+</html>

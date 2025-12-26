@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Loader</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        html{
+            font-size: 62.5%;
+        }
+        body{
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            background-color: black;
+        }
+        .loader{
+            width: 20rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: white;
+            position: relative;
+            box-shadow: 0 0 1rem white;
+            animation: rotator 3s linear infinite reverse;
+        }
+        .loader::after{
+            content: "";
+            width: 18rem;
+            top:0;
+            left: 0;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: rgb(0, 0, 0);
+            position: absolute;
+        }
+        .loader::before{
+            content: "";
+            width: 5rem;
+            top:-2rem;
+            left:8.5rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: white;
+            position: absolute;
+            z-index: 1;
+            box-shadow: 0 0 1rem white, 0 0 1.2rem white, 0 0 1.3rem white, 0 0 1.5rem white;
+        }
+        @keyframes rotator {
+            100%{
+                rotate: 360deg;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="loader"></div>
+</body>
+</html>

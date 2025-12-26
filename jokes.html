@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dad Jokes</title>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Dad Jokes!</h1>
+        <section class="api_body"></section>
+        <button id="fetchJoke">Get Another Joke</button>
+    </div>
+    
+    <script>
+        const apibody = document.querySelector(".api_body");
+        const apiUrl = "https://icanhazdadjoke.com/";
+
+        // const fetchData = ()=>{
+        //     const response = fetch(apiUrl, {
+        //         headers:{
+        //             Accept: "application/json",
+        //         },
+        //     }).then((res)=>{
+        //         console.log(res);
+        //         return res.json();
+        //     }).then((data)=>{
+        //         console.log(data.joke);
+        //         apibody.innerHTML = data.joke;
+        //     })
+        //     .catch((erro)=>{
+        //         console.log(erro);
+        //     })
+        // };
+
+        async function fetchData(){
+
+
+            const res = await fetch(apiUrl, {
+                headers:{
+                    Accept: "application/json",
+                },
+            });
+            console.log(res);
+
+
+            const data = await res.json();
+            console.log(data.joke);
+            apibody.innerHTML = data.joke;
+        }
+
+        fetchData();
+
+        document.getElementById("fetchJoke").addEventListener("click",fetchData);
+
+    </script>
+</body>
+</html>
